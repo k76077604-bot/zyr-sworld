@@ -1,0 +1,51 @@
+name: Publish Yiran website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Assemble website from the four uploaded batches
+        run: |
+          mkdir site
+          for batch in 1 2 3 4; do
+            cp -a "$batch/." site/
+          done
+          touch site/.nojekyll
+          test -s site/index.html
+          test -s site/vendor/hand_landmarker.task
+          test -s site/vendor/vision_bundle.mjs
+          test -s site/vendor/wasm/vision_wasm_internal.wasm
+          test -s site/vendor/wasm/vision_wasm_nosimd_internal.wasm
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          site = Path('site')
+          html = (site / 'index.html').read_text()
+          missing = [asset for asset in set(re.findall(r'media/[a-f0-9]{20}\.[a-z0-9]+', html)) if not (site / asset).is_file()]
+          if missing:
+              raise SystemExit('Missing assets: ' + ', '.join(sorted(missing)))
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
