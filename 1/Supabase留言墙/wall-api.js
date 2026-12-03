@@ -13,7 +13,8 @@ export async function request(path, options = {}, accessToken) {
     cache: 'no-store'
   });
   if (!response.ok) throw new Error('请求失败');
-  return response.status === 204 ? null : response.json();
+  const body = await response.text();
+  return body.trim() ? JSON.parse(body) : null;
 }
 
 export const lettersPath = '/rest/v1/guestbook_letters';
