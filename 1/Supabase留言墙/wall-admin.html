@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留言墙管理</title>
+<style>
+body{max-width:42rem;margin:auto;padding:1.5rem;background:#fff8ef;color:#513629;font:1rem/1.6 system-ui}
+label{display:block;margin:.75rem 0}
+input,button{font:inherit;padding:.35rem .7rem;border:1px solid #b6947d;border-radius:.5rem}
+input{max-width:100%;box-sizing:border-box}
+li{margin:1rem 0;overflow-wrap:anywhere}li p{white-space:pre-wrap}
+</style>
+<h1>留言墙管理</h1>
+<p><a href="./">返回网站</a></p>
+<form>
+<label>管理员邮箱 <input name="email" type="email" autocomplete="username" required></label>
+<label>密码 <input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit">登录</button>
+</form>
+<p id="status" role="status"></p>
+<section hidden>
+<button id="export">导出 CSV</button>
+<button id="logout">退出</button>
+<ul></ul>
+<button id="more" hidden>加载更多</button>
+</section>
+<script type="module" src="./wall-admin.js"></script>
+</html>
