@@ -29,6 +29,9 @@ jobs:
           for batch in 1 2 3 4; do
             cp -a "$batch/." site/
           done
+          for file in index.html wall-config.js wall-api.js wall-admin.html wall-admin.js; do
+            cp "1/Supabase留言墙/$file" "site/$file"
+          done
           touch site/.nojekyll
           test -s site/index.html
           test -s site/vendor/hand_landmarker.task
