@@ -276,6 +276,8 @@ button:focus-visible{outline:2px solid #a84012;outline-offset:5px}
 .letter-list li{padding:12px 14px;border:1px solid #e9d7c5;background:#fffdf7;border-radius:13px}
 .letter-list strong{font-size:.9rem;color:#884d2f}
 .letter-list p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.creator-credit{position:absolute;right:max(4%,env(safe-area-inset-right));bottom:max(2.2%,env(safe-area-inset-bottom));margin:0;color:#75452f;opacity:.72;font-size:clamp(11px,3cqw,14px);line-height:1.4;pointer-events:none}
+#world:not([hidden]) ~ .creator-credit{display:none}
 </style>
 <main>
 <button id="parcel" type="button" aria-label="打开快递纸箱" aria-expanded="false">
@@ -446,6 +448,7 @@ button:focus-visible{outline:2px solid #a84012;outline-offset:5px}
 </div>
 </section>
 </section>
+<p class="creator-credit">制作：一颗牙</p>
 </main>
 <script>
 const parcel = document.querySelector('#parcel');
